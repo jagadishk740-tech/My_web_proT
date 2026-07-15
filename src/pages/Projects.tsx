@@ -21,6 +21,15 @@ const projects = [
     videoUrl: 'https://www.loom.com/share/d6e9f3c627d5452abfb19a25a7fbb987',
   },
   {
+    id: 5,
+    title: 'AI Voice Receptionist',
+    featured: false,
+    desc: 'An AI phone assistant that answers calls, handles FAQs, qualifies leads, and schedules appointments without human intervention.',
+    technologies: ['Retel AI', 'Vapi', 'OpenAI', 'n8n', 'Twilio'],
+    impact: ['Never miss a customer call', '24/7 availability', 'Reduced staffing costs'],
+    videoUrl: 'https://www.loom.com/share/ce27830de6a4487cb2ffc49047a9203c',
+  },
+  {
     id: 3,
     title: 'Competitor Review Automation',
     featured: false,
@@ -35,14 +44,6 @@ const projects = [
     desc: 'An intelligent AI chatbot that answers customer questions 24/7, captures leads, qualifies prospects, and books appointments automatically.',
     technologies: ['OpenAI', 'n8n', 'WhatsApp/Website', 'Vector Database'],
     impact: ['Instant customer support', 'Higher lead conversion', 'Reduced support workload'],
-  },
-  {
-    id: 5,
-    title: 'AI Voice Receptionist',
-    featured: false,
-    desc: 'An AI phone assistant that answers calls, handles FAQs, qualifies leads, and schedules appointments without human intervention.',
-    technologies: ['Vapi', 'OpenAI', 'n8n', 'Twilio'],
-    impact: ['Never miss a customer call', '24/7 availability', 'Reduced staffing costs'],
   },
   {
     id: 6,
