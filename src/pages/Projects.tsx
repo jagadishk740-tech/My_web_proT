@@ -10,6 +10,24 @@ const projects = [
     technologies: ['Next.js', 'React', 'Tailwind CSS', 'OpenAI', 'n8n'],
     impact: ['Professional, high-converting design', 'Mobile-friendly and SEO optimized', 'AI-powered customer engagement', 'Fast loading performance'],
     videoUrl: 'https://www.loom.com/share/ff85230c119743ad8abcf1b438f378fd',
+    projectUrl: undefined,
+    linkText: undefined,
+  },
+  {
+    id: 9,
+    title: 'AI Lead Enrichment & Outreach Pipeline',
+    featured: true,
+    desc: 'Built an automated lead-processing workflow that reads inbound inquiries, uses AI to score and personalize outreach, updates the CRM, sends instant SMS, and notifies the sales team — with built-in retry logic, error handling, and audit logging for production reliability.',
+    technologies: ['n8n', 'OpenAI', 'HubSpot', 'Twilio', 'Slack', 'Google Sheets'],
+    impact: [
+      'Instant, personalized response to every lead',
+      'Automated CRM updates with zero manual entry',
+      'Real-time team notifications on new leads',
+      'Built-in retry, error handling, and full audit logging'
+    ],
+    projectUrl: 'https://docs.google.com/document/d/1XhbU4_OwW3wYhgqp--hWAOePCu1zIZU4gsFt_MabgZQ/edit?usp=sharing',
+    linkText: 'View Project',
+    videoUrl: undefined,
   },
   {
     id: 2,
@@ -93,14 +111,14 @@ export default function Projects() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: i * 0.07 }}
-            className="group flex flex-col border border-border bg-card p-6 md:p-8 hover:border-foreground/40 transition-colors duration-300"
+            className="group flex flex-col border border-white/10 bg-[#111111] rounded-2xl p-6 md:p-8 hover:border-white/30 transition-colors duration-300"
           >
             <div className="flex items-start justify-between gap-3 mb-3">
-              <h3 className="text-lg font-semibold group-hover:text-primary transition-colors leading-snug">
+              <h3 className="text-lg font-bold text-white group-hover:text-primary transition-colors leading-snug">
                 {p.title}
               </h3>
               {p.featured && (
-                <span className="shrink-0 text-xs px-2.5 py-1 border border-foreground/30 text-foreground/70 rounded-sm">
+                <span className="shrink-0 text-xs px-3 py-1 border border-white/20 text-muted-foreground bg-transparent rounded-full">
                   Featured
                 </span>
               )}
@@ -109,10 +127,10 @@ export default function Projects() {
             <p className="text-muted-foreground text-sm mb-5 leading-relaxed flex-1">{p.desc}</p>
 
             <div className="mb-5">
-              <p className="text-xs font-medium text-foreground/50 uppercase tracking-widest mb-2">Technologies</p>
+              <p className="text-xs font-medium text-muted-foreground uppercase tracking-[0.1em] mb-3">Technologies</p>
               <div className="flex flex-wrap gap-2">
                 {p.technologies.map(tech => (
-                  <span key={tech} className="text-xs px-2.5 py-1 bg-muted text-muted-foreground rounded-sm">
+                  <span key={tech} className="text-xs px-3 py-1 bg-white/5 text-muted-foreground rounded-md">
                     {tech}
                   </span>
                 ))}
@@ -120,27 +138,27 @@ export default function Projects() {
             </div>
 
             <div>
-              <p className="text-xs font-medium text-foreground/50 uppercase tracking-widest mb-2">Business Impact</p>
-              <ul className="space-y-1">
+              <p className="text-xs font-medium text-muted-foreground uppercase tracking-[0.1em] mb-3">Business Impact</p>
+              <ul className="space-y-2">
                 {p.impact.map(item => (
-                  <li key={item} className="flex items-center gap-2 text-sm text-muted-foreground">
-                    <ArrowRight className="w-3 h-3 shrink-0 text-foreground/40" />
-                    {item}
+                  <li key={item} className="flex items-start gap-2 text-sm text-muted-foreground">
+                    <ArrowRight className="w-4 h-4 shrink-0 text-muted-foreground mt-0.5" />
+                    <span className="text-gray-300">{item}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            {p.videoUrl && (
-              <div className="mt-5 pt-5 border-t border-border/40">
+            {(p.videoUrl || p.projectUrl) && (
+              <div className="mt-6 pt-5 border-t border-white/10">
                 <a
-                  href={p.videoUrl}
+                  href={p.videoUrl || p.projectUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors duration-200"
+                  className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-white hover:underline transition-all duration-200"
                 >
-                  <Play className="w-3 h-3" />
-                  Watch Video
+                  <Play className="w-4 h-4" />
+                  {p.linkText || (p.videoUrl ? 'Watch Video' : 'View Project')}
                 </a>
               </div>
             )}
