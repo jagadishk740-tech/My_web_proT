@@ -1,17 +1,16 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, Play } from 'lucide-react';
+import { ArrowRight, Play, ExternalLink } from 'lucide-react';
 
 const projects = [
   {
-    id: 1,
-    title: 'AI Website Development',
+    id: 5,
+    title: 'AI Voice Receptionist',
     featured: true,
-    desc: 'Design and develop fast, modern, and responsive business websites enhanced with AI-powered features such as intelligent chat widgets, lead capture, appointment booking, and automation to improve user experience and conversions.',
-    technologies: ['Next.js', 'React', 'Tailwind CSS', 'OpenAI', 'n8n'],
-    impact: ['Professional, high-converting design', 'Mobile-friendly and SEO optimized', 'AI-powered customer engagement', 'Fast loading performance'],
-    videoUrl: 'https://www.loom.com/share/ff85230c119743ad8abcf1b438f378fd',
-    projectUrl: undefined,
-    linkText: undefined,
+    desc: 'An AI phone assistant that answers calls, handles FAQs, qualifies leads, and schedules appointments without human intervention.',
+    technologies: ['Retel AI', 'Vapi', 'OpenAI', 'n8n', 'Twilio', 'Google workspace'],
+    impact: ['Never miss a customer call', '24/7 availability', 'Reduced staffing costs'],
+    videoUrl: 'https://www.loom.com/share/ce27830de6a4487cb2ffc49047a9203c',
+    projectUrl: 'https://docs.google.com/document/d/1r2_ej5tEbh9QX-VWASt7PEyhmTWdbK_U/edit?usp=sharing&ouid=111444719601820837921&rtpof=true&sd=true',
   },
   {
     id: 9,
@@ -30,6 +29,17 @@ const projects = [
     videoUrl: undefined,
   },
   {
+    id: 1,
+    title: 'AI Website Development',
+    featured: true,
+    desc: 'Design and develop fast, modern, and responsive business websites enhanced with AI-powered features such as intelligent chat widgets, lead capture, appointment booking, and automation to improve user experience and conversions.',
+    technologies: ['Next.js', 'React', 'Tailwind CSS', 'OpenAI', 'n8n'],
+    impact: ['Professional, high-converting design', 'Mobile-friendly and SEO optimized', 'AI-powered customer engagement', 'Fast loading performance'],
+    videoUrl: 'https://www.loom.com/share/ff85230c119743ad8abcf1b438f378fd',
+    projectUrl: undefined,
+    linkText: undefined,
+  },
+  {
     id: 2,
     title: 'Google Review Automation',
     featured: false,
@@ -37,15 +47,6 @@ const projects = [
     technologies: ['n8n', 'Google Business Profile', 'Twilio/Email', 'OpenAI', 'CRM Integration'],
     impact: ['Increase positive Google reviews', 'Improve local SEO rankings', 'Automate review follow-ups', 'Build customer trust and credibility'],
     videoUrl: 'https://www.loom.com/share/d6e9f3c627d5452abfb19a25a7fbb987',
-  },
-  {
-    id: 5,
-    title: 'AI Voice Receptionist',
-    featured: false,
-    desc: 'An AI phone assistant that answers calls, handles FAQs, qualifies leads, and schedules appointments without human intervention.',
-    technologies: ['Retel AI', 'Vapi', 'OpenAI', 'n8n', 'Twilio'],
-    impact: ['Never miss a customer call', '24/7 availability', 'Reduced staffing costs'],
-    videoUrl: 'https://www.loom.com/share/ce27830de6a4487cb2ffc49047a9203c',
   },
   {
     id: 3,
@@ -150,16 +151,29 @@ export default function Projects() {
             </div>
 
             {(p.videoUrl || p.projectUrl) && (
-              <div className="mt-6 pt-5 border-t border-white/10">
-                <a
-                  href={p.videoUrl || p.projectUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-white hover:underline transition-all duration-200"
-                >
-                  <Play className="w-4 h-4" />
-                  {p.linkText || (p.videoUrl ? 'Watch Video' : 'View Project')}
-                </a>
+              <div className="mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center gap-4">
+                {p.videoUrl && (
+                  <a
+                    href={p.videoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-white hover:underline transition-all duration-200"
+                  >
+                    <Play className="w-4 h-4" />
+                    Watch Video
+                  </a>
+                )}
+                {p.projectUrl && (
+                  <a
+                    href={p.projectUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-white hover:underline transition-all duration-200"
+                  >
+                    <ExternalLink className="w-4 h-4" />
+                    {p.linkText || 'View Project'}
+                  </a>
+                )}
               </div>
             )}
           </motion.div>

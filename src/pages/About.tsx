@@ -9,11 +9,12 @@ const skills = [
   'AI Voice Agents',
   'n8n Workflow Automation',
   'Claude Code',
-  'GHL',
-  'Supabase',
+  'Go High Level Automations',
+  'Supabase DB',
   'REST APIs',
-  'Webhooks',
+  'Webhooks Integration',
   'CRM Automation',
+  'MCP',
   'Website Development',
 ];
 
@@ -46,6 +47,9 @@ export default function About() {
           I enjoy solving complex business challenges by combining AI with practical automation.
           Every solution I build is designed to save time, reduce costs, improve efficiency, and
           deliver measurable business value.
+
+          I'm always excited to collaborate with businesses looking to automate their operations,
+          improve customer engagement, and leverage AI for sustainable growth.
         </p>
       </div>
 
@@ -66,8 +70,7 @@ export default function About() {
       <div>
         <h2 className="text-xl font-semibold mb-4 text-foreground">Contact</h2>
         <p className="text-muted-foreground mb-8 text-lg leading-relaxed">
-          I'm always excited to collaborate with businesses looking to automate their operations,
-          improve customer engagement, and leverage AI for sustainable growth.
+
         </p>
         <div className="flex flex-col gap-5">
           <a

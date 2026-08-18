@@ -15,10 +15,10 @@ export default function Home() {
         className="flex-1 flex flex-col items-start text-left max-w-2xl"
       >
         <h1 className="text-4xl md:text-5xl lg:text-[4rem] font-bold tracking-tight mb-6 leading-tight">
-          Hello, I'm <br className="hidden md:block"/> K Jagadish
+          Hello, I'm <br className="hidden md:block" /> K Jagadish
         </h1>
         <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-lg leading-relaxed">
-          Helping businesses grow with AI-powered automation, custom websites, intelligent chatbots, and voice agents.
+          Specializing in AI automation and building intelligent agentic AI systems that automate workflows and solve real business problems.
         </p>
         <div className="flex flex-wrap items-center gap-4">
           <button
