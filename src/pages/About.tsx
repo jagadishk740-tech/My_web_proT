@@ -4,6 +4,8 @@ import { FaLinkedin } from 'react-icons/fa6';
 
 const skills = [
   'AI Automation',
+  'HTML/CSS/JS',
+  'PYTHON',
   'Custom AI Agents',
   'AI Website Chat Widgets',
   'AI Voice Agents',
